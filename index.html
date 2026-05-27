@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Sprawdzacz Wieku</title>
+</head>
+<body>
+    <p>Wpisz swój rok urodzenia</p>
+    
+    <input type="number" id="rokUrodzenia" required>
+    <br><br>
+    <button onclick="sprawdzWiek()">Sprawdź</button>
+
+    <div id="wynik"></div>
+
+    <script>
+        function sprawdzWiek() {
+            const rokInput = document.getElementById('rokUrodzenia').value;
+            const wynikDiv = document.getElementById('wynik'); 
+            if (!rokInput) {
+                wynikDiv.innerHTML = "Proszę wpisać rok urodzenia!";
+                return;
+            }
+            const wiek = 2026 - parseInt(rokInput);
+            
+            let wiadomosc = `<br>Twój wiek	 to: ${wiek} lat</b>.<br><br>`;
+
+            if (wiek < 18) {
+                wiadomosc += " Nie możesz prowadzić auta, nie możesz być prezydentem";
+            } else if (wiek >= 18 && wiek < 35) {
+                wiadomosc += " Możesz prowadzić auto, nie możesz być prezydentem";
+            } else { 
+                wiadomosc += " Możesz prowadzić auto ,możesz być prezydentem";
+            }
+            wynikDiv.innerHTML = wiadomosc;
+        }
+    </script>
+</body>
+</html>
